@@ -6,8 +6,11 @@ public class PlayerController : MonoBehaviour
 {
     private Rigidbody playerRigidBody;
     private Animator playerAnimator;
+    private AudioSource playerAudio;
     public ParticleSystem explosionParticle;
     public ParticleSystem dirtParticle;
+    public AudioClip jumpSound;
+    public AudioClip crashSound;
     public float jumpForce = 10f;
     public float gravityModifier;
     public bool isOnGround = true;
@@ -18,6 +21,7 @@ public class PlayerController : MonoBehaviour
     {
         playerRigidBody = GetComponent<Rigidbody>();
         playerAnimator = GetComponent<Animator>();
+        playerAudio = GetComponent<AudioSource>();
         Physics.gravity *= gravityModifier;
         
     }
@@ -31,6 +35,7 @@ public class PlayerController : MonoBehaviour
             isOnGround = false;
             playerAnimator.SetTrigger("Jump_trig");
             dirtParticle.Stop();
+            playerAudio.PlayOneShot(jumpSound,0.5f);
         }
     }
 
@@ -48,6 +53,7 @@ public class PlayerController : MonoBehaviour
             playerAnimator.SetInteger("DeathType_int", 1);
             dirtParticle.Stop();
             explosionParticle.Play();
+            playerAudio.PlayOneShot(crashSound, 0.5f);
         }
             
     }
