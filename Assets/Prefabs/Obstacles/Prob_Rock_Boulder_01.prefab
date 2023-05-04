@@ -95,8 +95,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 2.6651044, y: 2.6651044, z: 2.6651044}
-  m_Center: {x: 0, y: -0.000000059604645, z: 0}
+  m_Size: {x: 2.6651044, y: 2.4980059, z: 2.6651044}
+  m_Center: {x: 0, y: 0.08354926, z: 0}
 --- !u!54 &1336122913656955211
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -125,4 +125,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fca4b2f4ad7d9d47a22e412fa7d2ff0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 20
+  speed: 25
