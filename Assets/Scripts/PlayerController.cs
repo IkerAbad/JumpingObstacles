@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody playerRigidBody;
     private Animator playerAnimator;
     private AudioSource playerAudio;
+    private GameManager gameManager;
     public ParticleSystem explosionParticle;
     public ParticleSystem dirtParticle;
     public AudioClip jumpSound;
@@ -22,6 +23,7 @@ public class PlayerController : MonoBehaviour
         playerRigidBody = GetComponent<Rigidbody>();
         playerAnimator = GetComponent<Animator>();
         playerAudio = GetComponent<AudioSource>();
+        gameManager = GameObject.Find("Game Manager").GetComponent<GameManager>();
         Physics.gravity *= gravityModifier;
         
     }
@@ -54,6 +56,7 @@ public class PlayerController : MonoBehaviour
             dirtParticle.Stop();
             explosionParticle.Play();
             playerAudio.PlayOneShot(crashSound, 0.5f);
+            gameManager.GameOver();
         }
             
     }
