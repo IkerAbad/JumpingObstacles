@@ -12,18 +12,21 @@ public class PlayerController : MonoBehaviour
     public ParticleSystem dirtParticle;
     public AudioClip jumpSound;
     public AudioClip crashSound;
-    public float jumpForce = 10f;
-    public float gravityModifier;
+    public AudioSource backgroundMusic;
+    public float jumpForce = 1200f;
+    public float gravityModifier = 5f;
     public bool isOnGround = true;
     public bool gameOver;
 
     // Start is called before the first frame update
     void Start()
     {
+        Physics.gravity = new Vector3(0, -9.81f, 0);
         playerRigidBody = GetComponent<Rigidbody>();
         playerAnimator = GetComponent<Animator>();
         playerAudio = GetComponent<AudioSource>();
         gameManager = GameObject.Find("Game Manager").GetComponent<GameManager>();
+        backgroundMusic = GameObject.Find("Main Camera").GetComponent<AudioSource>();
         Physics.gravity *= gravityModifier;
         
     }
@@ -57,6 +60,7 @@ public class PlayerController : MonoBehaviour
             explosionParticle.Play();
             playerAudio.PlayOneShot(crashSound, 0.5f);
             gameManager.GameOver();
+            backgroundMusic.Stop();
         }
             
     }
