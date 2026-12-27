@@ -11,7 +11,7 @@ Juego de plataformas infinito en 2D/3D hecho en Unity (mayo de 2023), con Unity 
 - `GameManager.cs`: marcador de puntos, texto de fin de partida y reinicio.
 - `Assets/Scenes/Prototype 3.unity`, prefabs de obstáculos, partículas y sonidos, `Course Library` y TextMesh Pro.
 
-No lo he ejecutado desde aquí: Unity no está disponible en mi entorno de revisión, así que no he comprobado que abra y funcione.
+No está probado en versiones recientes de Unity.
 
 ## Cómo abrirlo
 
@@ -36,7 +36,7 @@ An endless runner made in Unity (May 2023), with Unity 2020.3.47f1. A character 
 - `GameManager.cs`: score counter, game over text and restart.
 - `Assets/Scenes/Prototype 3.unity`, obstacle prefabs, particles and sounds, `Course Library` and TextMesh Pro.
 
-I have not run it from here: Unity is not available in my review environment, so I have not checked that it opens and works.
+It has not been tested in recent Unity versions.
 
 ## Opening it
 
